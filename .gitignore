@@ -1,0 +1,22 @@
+# open-field, open-xy and the toolchain are fetched by `build.py setup`, never kept here.
+/vendor/
+
+# What a build makes.
+/build/
+/out/
+__pycache__/
+*.pyc
+*.o
+*.wasm
+
+# Published pack binaries at the repo root (copied from out/ for the open-field catalog).
+# Keep committing these when you cut a release; rebuild with `python3 build.py pack` first.
+!/sekwenz.pack
+!/sekwenz-plain.pack
+
+# Firmware never goes into this repository, in any form.
+*.ldr
+*.tfw
+
+# macOS
+.DS_Store

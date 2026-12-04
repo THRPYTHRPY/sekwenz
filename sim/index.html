@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sekwenz simulator</title>
+<link rel="stylesheet" href="sim.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>sekwenz <span>simulator</span></h1>
+    <p class="warn">A stand-in for the unit: the same sekwenz code, a guessed OP-1 Field around it and stand-in sounds. It shows the screens and the flow. It proves nothing about timing, feel or the real keys.</p>
+  </header>
+
+  <section class="unit" id="unit">
+    <div class="top">
+      <div class="knobs" id="knobs"></div>
+      <canvas id="screen" width="480" height="224" aria-label="the unit's screen"></canvas>
+    </div>
+    <div class="row" id="row1"></div>
+    <div class="row" id="row2"></div>
+    <div class="piano" id="piano"></div>
+  </section>
+
+  <section class="status">
+    <div id="state">loading</div>
+    <div class="controls">
+      <label>tempo <input id="tempo" type="number" min="40" max="200" value="120"></label>
+      <button id="tape-next" title="switch to the next of four tapes">next tape</button>
+      <button id="tape-new" title="the unit makes a new, empty tape">new tape</button>
+      <button id="tape-copy" title="the unit makes a copy of this tape">copy tape</button>
+      <label title="the tape's metronome: a click a beat while the tape runs"><input id="metro" type="checkbox" checked> metronome</label>
+      <label><input id="disk" type="checkbox"> disk mode</label>
+      <button id="sound">sound: off</button>
+      <button id="reset" title="forget every project and setting kept by this page">forget all</button>
+    </div>
+  </section>
+
+  <section class="cols">
+    <div>
+      <h2>Computer keys</h2>
+      <table class="legend">
+        <tr><th>knobs</th><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> blue: left, press, right. <kbd>4</kbd> <kbd>5</kbd> <kbd>6</kbd> ochre. <kbd>7</kbd> <kbd>8</kbd> <kbd>9</kbd> grey. <kbd>0</kbd> <kbd>-</kbd> <kbd>=</kbd> orange. A press key can be held, and so can <kbd>Shift</kbd> while a knob is turned. On the page: scroll over a knob to turn it, click it to press.</td></tr>
+        <tr><th>try</th><td><kbd>4</kbd> <kbd>6</kbd> the cursor's note, <kbd>2</kbd> puts or takes it. <kbd>7</kbd> <kbd>9</kbd> the grid. <kbd>Shift</kbd> + <kbd>4</kbd> <kbd>6</kbd> swing, <kbd>Shift</kbd> + <kbd>7</kbd> <kbd>9</kbd> bars. Hold <kbd>2</kbd> and press <kbd>Backspace</kbd>: the step is cut; <kbd>Enter</kbd>: pasted.</td></tr>
+        <tr><th>notes</th><td><kbd>Z</kbd> <kbd>S</kbd> <kbd>X</kbd> <kbd>D</kbd> <kbd>C</kbd> <kbd>F</kbd> <kbd>V</kbd> <kbd>B</kbd> <kbd>H</kbd> <kbd>N</kbd> <kbd>J</kbd> <kbd>M</kbd> the left twelve keys; <kbd>Q</kbd> to <kbd>U</kbd> the white keys of the right twelve.</td></tr>
+        <tr><th>keys</th><td><kbd>Shift</kbd> shift. <kbd>F1</kbd> to <kbd>F4</kbd> T1 to T4. <kbd>Backspace</kbd> lift, <kbd>Enter</kbd> drop. <kbd>←</kbd> <kbd>→</kbd> the arrows. <kbd>Tab</kbd> the sequencer key. <kbd>`</kbd> help.</td></tr>
+        <tr><th>play</th><td><kbd>,</kbd> REC, <kbd>.</kbd> PLAY, <kbd>/</kbd> STOP. The first time its page is up, sekwenz asks which keys they are: press <kbd>.</kbd> then <kbd>/</kbd> then <kbd>,</kbd> as it names them. From then on, while its page is up, <kbd>.</kbd> starts the tape and the loop together (the metronome clicks, and the tape plays what it holds) and <kbd>/</kbd> stops both. <kbd>,</kbd> records what you play into the loop: pressed before <kbd>.</kbd> it readies the recording, with its count-in; pressed while the loop plays it switches recording on and off. <kbd>-</kbd> opens the count-in's row of the menu; <kbd>Shift</kbd> + <kbd>-</kbd> asks for a count at the next <kbd>.</kbd> whatever that row says.</td></tr>
+        <tr><th>tape</th><td>On the tape's screen (the TAPE button) the three are the tape's: pick a track with <kbd>F1</kbd> to <kbd>F4</kbd>, hold <kbd>,</kbd> and press <kbd>.</kbd> to print the part, <kbd>/</kbd> to stop. The stand-in tape keeps the notes and plays them whenever it runs. A printed part is kept as it is (its notes turn ochre): <kbd>Backspace</kbd> (lift) on the tape's screen empties the track picked there and frees what was printed to that track, whichever part is shown. sekwenz knows the track from the <kbd>F1</kbd> to <kbd>F4</kbd> it saw pressed there, so press one before a print; where it cannot tell, the part stays kept and the menu's row "this part on tape" frees it by hand.</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>The folder <code>sekwenz</code></h2>
+      <p class="small">What the computer would see in disk mode. Drop a <code>.mid</code> file here to put it in.</p>
+      <ul id="files"></ul>
+      <input id="upload" type="file" accept=".mid,.midi,.skz">
+      <h2>Effect-knob locks</h2>
+      <p class="small">Four stand-in effect values, as the <code>sekwenz lock</code> layer moves them.</p>
+      <div id="locks"></div>
+      <h2>Log</h2>
+      <pre id="log"></pre>
+    </div>
+  </section>
+</main>
+<script src="sim.js"></script>
+</body>
+</html>

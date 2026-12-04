@@ -1,0 +1,88 @@
+{
+  "about": "sekwenz: a sequencer for the synth and the drum, at the end of the unit's list of sequencers. Patterns of up to 64 bars with a part for each tape track, played in live or written step by step, with swing, grooves, a step sheet (velocity, length, chance, repeats, nudge, play conditions, slides, chords, effect-knob locks), a song, and a print to the tape in step with it. It keeps one project for each tape, in its folder sekwenz, which the computer sees. It changes no place of the firmware and needs the base. build.py turns this recipe into the one the pack tool reads (its sources named in full) and builds out/sekwenz.pack.",
+  "name": "sekwenz",
+  "version": 1,
+  "interface": 1,
+  "build": "build_sekwenz",
+  "sources": [
+    "src/pack/sekwenz.cpp",
+    "src/pack/rt.cpp",
+    "src/pack/layer.cpp",
+    "src/core/sk.cpp",
+    "src/core/data.cpp",
+    "src/core/store.cpp",
+    "src/core/engine.cpp",
+    "src/core/edit.cpp",
+    "src/core/codec.cpp",
+    "src/ui/app.cpp",
+    "src/ui/menu.cpp",
+    "src/ui/draw.cpp",
+    "build/pack/sekwenz_card.s"
+  ],
+  "works_with": [],
+  "serves": [],
+  "exports": [],
+  "pictures": [],
+  "card": {
+    "level": 8,
+    "frame": "sekwenz_frame",
+    "pick": null,
+    "pictures": false,
+    "input": "sekwenz_input",
+    "folders": [
+      {
+        "name": "sekwenz",
+        "shown": true
+      },
+      {
+        "name": "sekwenz-keep",
+        "shown": false
+      }
+    ],
+    "asks": [
+      {
+        "kind": "sequencer",
+        "name": "sekwenz",
+        "synth_only": false,
+        "all_midi": true,
+        "shown": "sekwenz_shown",
+        "tick": "sekwenz_tick",
+        "key": "sekwenz_key",
+        "run": "sekwenz_run",
+        "octave": null,
+        "playing": "sekwenz_playing"
+      },
+      {
+        "kind": "memory",
+        "name": "sekwenz",
+        "bytes": 4718592,
+        "align": 32
+      },
+      {
+        "kind": "keeps",
+        "name": "sekwenz",
+        "changed": "sekwenz_changed",
+        "keys": [
+          {
+            "name": "sekwenz_project",
+            "files": [
+              "tape"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "lfo",
+        "name": "sekwenz lock",
+        "drum": true,
+        "shown": null,
+        "wave": "sekwenz_wave",
+        "cycles": 3000
+      }
+    ]
+  },
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null
+}
